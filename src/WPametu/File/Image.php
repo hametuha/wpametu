@@ -84,7 +84,7 @@ class Image extends Singleton {
 			imagetruecolortopalette( $new_image, false, imagecolorstotal( $image ) );
 		}
 		// Destroy old image
-		imagedestroy( $image );
+		unset( $image );
 		// Save
 		switch ( $size[2] ) {
 			case IMAGETYPE_GIF:
@@ -97,7 +97,7 @@ class Image extends Singleton {
 				$result = imagejpeg( $new_image, $dest );
 				break;
 		}
-		imagedestroy( $new_image );
+		unset( $new_image );
 		return $result;
 	}
 

@@ -56,7 +56,7 @@ class Mime extends Singleton {
 		if ( file_exists( $path ) ) {
 			$info = finfo_open( FILEINFO_MIME );
 			$type = finfo_file( $info, $path );
-			finfo_close( $info );
+			unset( $info );
 			return $type ?: '';
 		} else {
 			return '';
